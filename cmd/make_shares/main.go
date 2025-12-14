@@ -5,7 +5,6 @@ import (
 	"encoding/binary"
 	"flag"
 	"fmt"
-	"math"
 	mrand "math/rand"
 	"os"
 	"time"
@@ -153,16 +152,16 @@ func simpleCovertToSymbol(num int) []string {
 	b4 := ""
 	b8 := ""
 	if num&1 != 0 {
-		b1 = "O"
+		b1 = "\u25cf"
 	}
 	if num&2 != 0 {
-		b2 = "O"
+		b2 = "\u25cf"
 	}
 	if num&4 != 0 {
-		b4 = "O"
+		b4 = "\u25cf"
 	}
 	if num&8 != 0 {
-		b8 = "O"
+		b8 = "\u25cf"
 	}
 	return []string{b1, b2, b4, b8}
 }
@@ -262,10 +261,10 @@ func printShareWordsTable(wl map[int]string, seed []int) {
 
 	// Print numbers 0..9 as requested
 	for i, s := range seed {
-		n1 := simpleCovertToSymbol(int(math.Floor(float64(s) / 1000)))
-		n2 := simpleCovertToSymbol(int(math.Floor(float64(s%1000))) / 100)
-		n3 := simpleCovertToSymbol(int(math.Floor(float64(s%100))) / 10)
-		n4 := simpleCovertToSymbol(int(math.Floor(float64(s%10))) / 1)
+		n1 := simpleCovertToSymbol(s / 1000)
+		n2 := simpleCovertToSymbol((s / 100) % 10)
+		n3 := simpleCovertToSymbol((s / 10) % 10)
+		n4 := simpleCovertToSymbol(s % 10)
 		row := []string{fmt.Sprintf("%d", i+1), n1[0], n1[1],
 			n2[0], n2[1], n2[2], n2[3],
 			n3[0], n3[1], n3[2], n3[3],
